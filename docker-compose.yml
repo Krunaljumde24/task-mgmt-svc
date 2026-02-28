@@ -1,0 +1,24 @@
+version: "1.0"
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_USERNAME: root
+      - MYSQL_ROOT_PASSWORD: root
+      - MYSQL_DATABASE: taskdb
+      - DB_HOST: mysql
+    ports:
+      - 3306:3306
+
+  app:
+    image: "task-mgmt-svc:latest"
+    ports:
+      - 9090:9090
+    environment:
+      - SERVER_PORT:9090
+    volumes:
+      - task-vol:/app
+volumes:
+  task-vol:
